@@ -1,0 +1,106 @@
+
+===== ÍNDICE DE LIBRO DE TEXTO =====
+1. Registrar unidad (reinicia el índice)
+2. Registrar tema
+3. Registrar subtema
+4. Generar lista de temas (temas antes que subtemas)
+5. Mostrar índice jerárquico
+6. Calcular cantidad de subtemas
+0. Salir
+Opción: 
+--- Lista de temas ---
+Unidad II. Geometría ........ pág. 45
+Tema 7 Repaso de ángulos ........ pág. 46
+Tema 8 Circunferencia ........ pág. 60
+Subtema 7.1 Propiedades de ángulos ........ pág. 47
+Subtema 7.2 Triángulos notables ........ pág. 53
+Subtema 8.1 Elementos de una circunferencia ........ pág. 61
+
+
+===== ÍNDICE DE LIBRO DE TEXTO =====
+1. Registrar unidad (reinicia el índice)
+2. Registrar tema
+3. Registrar subtema
+4. Generar lista de temas (temas antes que subtemas)
+5. Mostrar índice jerárquico
+6. Calcular cantidad de subtemas
+0. Salir
+Opción: 
+--- Índice ---
+Unidad II. Geometría ........ pág. 45
+    Tema 7 Repaso de ángulos ........ pág. 46
+        Subtema 7.1 Propiedades de ángulos ........ pág. 47
+        Subtema 7.2 Triángulos notables ........ pág. 53
+    Tema 8 Circunferencia ........ pág. 60
+        Subtema 8.1 Elementos de una circunferencia ........ pág. 61
+
+
+===== ÍNDICE DE LIBRO DE TEXTO =====
+1. Registrar unidad (reinicia el índice)
+2. Registrar tema
+3. Registrar subtema
+4. Generar lista de temas (temas antes que subtemas)
+5. Mostrar índice jerárquico
+6. Calcular cantidad de subtemas
+0. Salir
+Opción: Cantidad de subtemas del libro: 3
+
+===== ÍNDICE DE LIBRO DE TEXTO =====
+1. Registrar unidad (reinicia el índice)
+2. Registrar tema
+3. Registrar subtema
+4. Generar lista de temas (temas antes que subtemas)
+5. Mostrar índice jerárquico
+6. Calcular cantidad de subtemas
+0. Salir
+Opción: Nombre del tema padre: Nombre del subtema: Página: Subtema registrado.
+
+===== ÍNDICE DE LIBRO DE TEXTO =====
+1. Registrar unidad (reinicia el índice)
+2. Registrar tema
+3. Registrar subtema
+4. Generar lista de temas (temas antes que subtemas)
+5. Mostrar índice jerárquico
+6. Calcular cantidad de subtemas
+0. Salir
+Opción: Cantidad de subtemas del libro: 4
+
+===== ÍNDICE DE LIBRO DE TEXTO =====
+1. Registrar unidad (reinicia el índice)
+2. Registrar tema
+3. Registrar subtema
+4. Generar lista de temas (temas antes que subtemas)
+5. Mostrar índice jerárquico
+6. Calcular cantidad de subtemas
+0. Salir
+Opción: Nombre del tema padre: Nombre del subtema: Página: Error: el tema no existe o los datos son inválidos.
+
+===== ÍNDICE DE LIBRO DE TEXTO =====
+1. Registrar unidad (reinicia el índice)
+2. Registrar tema
+3. Registrar subtema
+4. Generar lista de temas (temas antes que subtemas)
+5. Mostrar índice jerárquico
+6. Calcular cantidad de subtemas
+0. Salir
+Opción: Nombre del tema: Página: Error: registre primero la unidad o revise los datos.
+
+===== ÍNDICE DE LIBRO DE TEXTO =====
+1. Registrar unidad (reinicia el índice)
+2. Registrar tema
+3. Registrar subtema
+4. Generar lista de temas (temas antes que subtemas)
+5. Mostrar índice jerárquico
+6. Calcular cantidad de subtemas
+0. Salir
+Opción: Opción no válida.
+
+===== ÍNDICE DE LIBRO DE TEXTO =====
+1. Registrar unidad (reinicia el índice)
+2. Registrar tema
+3. Registrar subtema
+4. Generar lista de temas (temas antes que subtemas)
+5. Mostrar índice jerárquico
+6. Calcular cantidad de subtemas
+0. Salir
+Opción: Fin del programa.
