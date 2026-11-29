@@ -1,34 +1,32 @@
-
 public class IndiceLibro {
     private static final int NIVEL_TEMA = 1;
     private static final int NIVEL_SUBTEMA = 2;
 
     private final ArbolBinario arbol = new ArbolBinario();
 
-    /** Funcionalidad 1: almacenar la unidad (raíz) con su página. */
+    //almacenar la unidad (raíz) con su página.
     public boolean registrarUnidad(String nombre, int pagina) {
         if (!datosValidos(nombre, pagina)) return false;
         arbol.insertarRaiz(nombre, pagina);
         return true;
     }
 
-    /** sirve para almacenar un tema bajo la unidad. */
+    // Almacena un tema bajo la unidad (máximo 2 temas).
     public boolean registrarTema(String nombre, int pagina) {
-        if (arbol.estaVacio() || !datosValidos(nombre, pagina)) return false;
-        arbol.agregarHijo(arbol.getRaiz(), nombre, pagina);
-        return true;
+        if (arbol.estaVacio() || !datosValidos(nombre, pagina)
+                || arbol.buscar(nombre) != null) return false;
+        return arbol.agregarHijo(arbol.getRaiz(), nombre, pagina) != null;
     }
 
-    /**sirve para almacenar un subtema bajo un tema existente. */
+    // Almacena un subtema bajo un tema existente (máximo 2 subtemas por tema).
     public boolean registrarSubtema(String nombreTema, String nombre, int pagina) {
-        if (!datosValidos(nombre, pagina)) return false;
+        if (!datosValidos(nombre, pagina) || arbol.buscar(nombre) != null) return false;
         NodoIndice tema = arbol.buscar(nombreTema);
         if (tema == null || arbol.nivelDe(tema) != NIVEL_TEMA) return false;
-        arbol.agregarHijo(tema, nombre, pagina);
-        return true;
+        return arbol.agregarHijo(tema, nombre, pagina) != null;
     }
 
-    /**lista de temas priorizados antes de sus subtemas (por niveles). */
+    // lista con los temas antes que los subtemas (por niveles).
     public String generarListaTemas() {
         if (arbol.estaVacio()) return "(El índice está vacío)";
         StringBuilder sb = new StringBuilder();
@@ -38,7 +36,7 @@ public class IndiceLibro {
         return sb.toString();
     }
 
-    /** Índice con estructura jerárquica (preorden con sangría), como en un libro. */
+    // Índice con estructura jerárquica (preorden con sangría)
     public String mostrarIndice() {
         if (arbol.estaVacio()) return "(El índice está vacío)";
         StringBuilder sb = new StringBuilder();
@@ -49,7 +47,7 @@ public class IndiceLibro {
         return sb.toString();
     }
 
-    /**Sirve para cantidad de subtemas del libro. */
+    // cantidad de subtemas del libro.
     public int contarSubtemas() {
         return arbol.contarPorNivel(NIVEL_SUBTEMA);
     }
