@@ -3,35 +3,37 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
-
+/**
+ * Árbol binario estricto: cada nodo tiene máximo 2 hijos (izquierdo y derecho).
+ * Raíz = unidad, hijos de la unidad = temas, hijos de un tema = subtemas.
+ */
 public class ArbolBinario {
     private NodoIndice raiz;
 
     public NodoIndice getRaiz() { return raiz; }
     public boolean estaVacio() { return raiz == null; }
 
-    /** Define la raíz **/
+    /** Define la raíz. */
     public NodoIndice insertarRaiz(String titulo, int pagina) {
         raiz = new NodoIndice(titulo, pagina);
         return raiz;
     }
 
-    /** Agrega un hijo al final de la lista de hijos del padre. */
+    /** Agrega un hijo al padre: primero a la izquierda y luego a la derecha.
+     *  Si el padre ya tiene sus 2 hijos, devuelve null. */
     public NodoIndice agregarHijo(NodoIndice padre, String titulo, int pagina) {
         NodoIndice nuevo = new NodoIndice(titulo, pagina);
         if (padre.getIzquierdo() == null) {
             padre.setIzquierdo(nuevo);
+        } else if (padre.getDerecho() == null) {
+            padre.setDerecho(nuevo);
         } else {
-            NodoIndice actual = padre.getIzquierdo();
-            while (actual.getDerecho() != null) {
-                actual = actual.getDerecho();
-            }
-            actual.setDerecho(nuevo);
+            return null;
         }
         return nuevo;
     }
 
-    /** Busca un nodo por título*/
+    /** Busca un nodo por título. */
     public NodoIndice buscar(String titulo) {
         return buscar(raiz, titulo);
     }
@@ -39,12 +41,12 @@ public class ArbolBinario {
     private NodoIndice buscar(NodoIndice nodo, String titulo) {
         if (nodo == null) return null;
         if (nodo.getTitulo().equalsIgnoreCase(titulo)) return nodo;
-        NodoIndice enHijos = buscar(nodo.getIzquierdo(), titulo);
-        if (enHijos != null) return enHijos;
+        NodoIndice enIzquierdo = buscar(nodo.getIzquierdo(), titulo);
+        if (enIzquierdo != null) return enIzquierdo;
         return buscar(nodo.getDerecho(), titulo);
     }
 
-    /** Recorrido en preorden: raíz, hijos, hermanos*/
+    /** Recorrido en preorden: raíz, subárbol izquierdo, subárbol derecho. */
     public List<NodoIndice> preorden() {
         List<NodoIndice> res = new ArrayList<>();
         preorden(raiz, res);
@@ -58,7 +60,7 @@ public class ArbolBinario {
         preorden(nodo.getDerecho(), res);
     }
 
-    /** Recorrido por niveles: todos los temas antes de sus subtemas. */
+    /** Recorrido por niveles (con cola): todos los temas antes de sus subtemas. */
     public List<NodoIndice> porNiveles() {
         List<NodoIndice> res = new ArrayList<>();
         if (raiz == null) return res;
@@ -67,15 +69,13 @@ public class ArbolBinario {
         while (!cola.isEmpty()) {
             NodoIndice n = cola.poll();
             res.add(n);
-            // todos los hijos de n: primer hijo y sus hermanos
-            for (NodoIndice h = n.getIzquierdo(); h != null; h = h.getDerecho()) {
-                cola.add(h);
-            }
+            if (n.getIzquierdo() != null) cola.add(n.getIzquierdo());
+            if (n.getDerecho() != null) cola.add(n.getDerecho());
         }
         return res;
     }
 
-    /** Niveles de un nodo: 0 = unidad, 1 = tema, 2 = subtema. */
+    /** Nivel de un nodo: 0 = unidad, 1 = tema, 2 = subtema. */
     public int nivelDe(NodoIndice objetivo) {
         return nivelDe(raiz, objetivo, 0);
     }
@@ -85,10 +85,10 @@ public class ArbolBinario {
         if (nodo == objetivo) return nivel;
         int r = nivelDe(nodo.getIzquierdo(), objetivo, nivel + 1);
         if (r != -1) return r;
-        return nivelDe(nodo.getDerecho(), objetivo, nivel);
+        return nivelDe(nodo.getDerecho(), objetivo, nivel + 1);
     }
 
-    /** Cuenta nodos que están a la profundidad indicada. */
+    /** Cuenta los nodos que están a la profundidad indicada. */
     public int contarPorNivel(int nivelBuscado) {
         int total = 0;
         for (NodoIndice n : preorden()) {
