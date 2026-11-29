@@ -3,24 +3,22 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
-/**
- * Árbol binario estricto: cada nodo tiene máximo 2 hijos (izquierdo y derecho).
- * Raíz = unidad, hijos de la unidad = temas, hijos de un tema = subtemas.
- */
+//Árbol binario estricto: cada nodo tiene máximo 2 hijos (izquierdo y derecho).
+//Raíz = unidad, hijos de la unidad = temas, hijos de un tema = subtemas.
 public class ArbolBinario {
     private NodoIndice raiz;
 
     public NodoIndice getRaiz() { return raiz; }
     public boolean estaVacio() { return raiz == null; }
 
-    /** Define la raíz. */
+    // Define la raíz
     public NodoIndice insertarRaiz(String titulo, int pagina) {
         raiz = new NodoIndice(titulo, pagina);
         return raiz;
     }
 
-    /** Agrega un hijo al padre: primero a la izquierda y luego a la derecha.
-     *  Si el padre ya tiene sus 2 hijos, devuelve null. */
+    // Agrega un hijo al padre: primero a la izquierda y luego a la derecha.
+    // Si el padre ya tiene sus 2 hijos, devuelve null.
     public NodoIndice agregarHijo(NodoIndice padre, String titulo, int pagina) {
         NodoIndice nuevo = new NodoIndice(titulo, pagina);
         if (padre.getIzquierdo() == null) {
@@ -33,7 +31,6 @@ public class ArbolBinario {
         return nuevo;
     }
 
-    /** Busca un nodo por título. */
     public NodoIndice buscar(String titulo) {
         return buscar(raiz, titulo);
     }
@@ -46,7 +43,7 @@ public class ArbolBinario {
         return buscar(nodo.getDerecho(), titulo);
     }
 
-    /** Recorrido en preorden: raíz, subárbol izquierdo, subárbol derecho. */
+    // Recorrido en preorden: raíz, subárbol izquierdo, subárbol derecho.
     public List<NodoIndice> preorden() {
         List<NodoIndice> res = new ArrayList<>();
         preorden(raiz, res);
@@ -60,7 +57,7 @@ public class ArbolBinario {
         preorden(nodo.getDerecho(), res);
     }
 
-    /** Recorrido por niveles (con cola): todos los temas antes de sus subtemas. */
+    // Recorrido por niveles (con cola): todos los temas antes de sus subtemas.
     public List<NodoIndice> porNiveles() {
         List<NodoIndice> res = new ArrayList<>();
         if (raiz == null) return res;
@@ -75,7 +72,7 @@ public class ArbolBinario {
         return res;
     }
 
-    /** Nivel de un nodo: 0 = unidad, 1 = tema, 2 = subtema. */
+    // Nivel de un nodo: 0 = unidad, 1 = tema, 2 = subtema.
     public int nivelDe(NodoIndice objetivo) {
         return nivelDe(raiz, objetivo, 0);
     }
@@ -88,7 +85,7 @@ public class ArbolBinario {
         return nivelDe(nodo.getDerecho(), objetivo, nivel + 1);
     }
 
-    /** Cuenta los nodos que están a la profundidad indicada. */
+    // Cuenta los nodos que están a la profundidad indicada.
     public int contarPorNivel(int nivelBuscado) {
         int total = 0;
         for (NodoIndice n : preorden()) {
